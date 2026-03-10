@@ -4,8 +4,6 @@ API REST para la gestión de un foro académico construida con Spring Boot 3, Ja
 
 ## Resumen
 
-Este proyecto implementa el challenge Foro Hub con foco en:
-
 - gestión de tópicos
 - persistencia relacional
 - validaciones de negocio
@@ -65,24 +63,9 @@ CREATE DATABASE forohub;
 
 Flyway crea la estructura e inserta datos semilla al iniciar la aplicación.
 
-## Configuración local
-
-Archivo: [application.properties](/c:/Dev/IdeaProjects/ForoHub-Challenge/src/main/resources/application.properties)
-
-```properties
-DB_URL=jdbc:postgresql://localhost:5432/forohub
-DB_USERNAME=postgres
-DB_PASSWORD=rabaa
-JWT_SECRET=una-clave-larga-y-segura-para-jwt
-JWT_ISSUER=forohub-api
-JWT_EXPIRATION_HOURS=2
-```
-
-Si prefieres, puedes usar variables de entorno en lugar de editar el archivo.
-
 ## Ejecución
 
-En este entorno el puerto `8080` estaba ocupado, por lo que la ejecución validada se realizó en `8081`.
+puerto: `8081`.
 
 Comando para PowerShell:
 
@@ -166,28 +149,6 @@ Respuesta esperada:
 
 ## Ejemplos de uso
 
-### Crear tópico
-
-Ruta:
-
-- `POST http://localhost:8081/topicos`
-
-Headers:
-
-- `Content-Type: application/json`
-- `Authorization: Bearer <token>`
-
-Body:
-
-```json
-{
-  "titulo": "Error con Flyway",
-  "mensaje": "No se ejecuta la migración al iniciar el proyecto",
-  "autorId": 1,
-  "cursoId": 1
-}
-```
-
 ### Listar tópicos
 
 Ruta:
@@ -219,17 +180,6 @@ Headers:
 - `Content-Type: application/json`
 - `Authorization: Bearer <token>`
 
-Body:
-
-```json
-{
-  "titulo": "Error con Flyway resuelto",
-  "mensaje": "Ya identifiqué el problema en la configuración",
-  "cursoId": 1,
-  "status": "RESPONDIDO"
-}
-```
-
 ### Eliminar tópico
 
 Ruta:
@@ -240,24 +190,9 @@ Header:
 
 - `Authorization: Bearer <token>`
 
-## Reglas de negocio
-
-- todos los campos obligatorios se validan con Bean Validation
-- no se permiten tópicos duplicados con el mismo `titulo` y `mensaje`
-- no se puede crear un tópico si no existe el autor o el curso
-- todas las rutas, excepto `/` y `/login`, requieren JWT válido
-
 ## Validación realizada
 
 - conexión real validada contra PostgreSQL local
 - aplicación levantada correctamente en `http://localhost:8081`
 - `POST /login` probado exitosamente en Postman
 - emisión de JWT confirmada
-
-## Mejoras futuras
-
-- documentación OpenAPI / Swagger
-- tests de integración con MockMvc y Testcontainers
-- control de acceso por roles más fino
-- refresh tokens
-- auditoría de cambios
