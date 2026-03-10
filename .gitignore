@@ -1,0 +1,8 @@
+/target/
+/.idea/
+*.iml
+/.mvn/
+!.mvn/wrapper/maven-wrapper.properties
+!.mvn/wrapper/maven-wrapper.jar
+/logs/
+.DS_Store

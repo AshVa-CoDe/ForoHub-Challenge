@@ -1,0 +1,26 @@
+package com.forohub.api.domain.topico;
+
+import com.forohub.api.domain.common.EstadoTopico;
+import java.time.LocalDateTime;
+
+public record DatosListadoTopico(
+        Long id,
+        String titulo,
+        String mensaje,
+        LocalDateTime fechaCreacion,
+        EstadoTopico status,
+        String autor,
+        String curso
+) {
+    public DatosListadoTopico(Topico topico) {
+        this(
+                topico.getId(),
+                topico.getTitulo(),
+                topico.getMensaje(),
+                topico.getFechaCreacion(),
+                topico.getStatus(),
+                topico.getAutor().getNombre(),
+                topico.getCurso().getNombre()
+        );
+    }
+}
